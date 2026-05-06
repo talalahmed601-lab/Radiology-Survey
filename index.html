@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>استبيان وضعية المريض وراحته</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; margin: 20px; color: #333; }
+        .container { max-width: 700px; margin: auto; background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        h2 { color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+        .section { display: none; margin-top: 20px; }
+        .active { display: block; }
+        .question { margin-bottom: 20px; padding: 15px; border-bottom: 1px solid #eee; }
+        label { display: block; margin-bottom: 10px; font-weight: bold; }
+        select, input, button { width: 100%; padding: 12px; margin-top: 5px; border-radius: 6px; border: 1px solid #ccc; font-size: 16px; }
+        button { background-color: #3498db; color: white; border: none; cursor: pointer; transition: 0.3s; }
+        button:hover { background-color: #2980b9; }
+        .radio-group { display: flex; gap: 15px; flex-wrap: wrap; }
+        .radio-group label { font-weight: normal; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>دراسة وضعية المريض وراحته (Positioning Comfort)</h2>
+    
+    <!-- الخطوة الأولى: تحديد الهوية -->
+    <div id="identity-section" class="section active">
+        <label>يرجى اختيار الفئة للمتابعة:</label>
+        <select id="userRole" onchange="showSection()">
+            <option value="">-- اختر من هنا --</option>
+            <option value="patient">أنا مريض (تلقيت فحصاً مؤخراً)</option>
+            <option value="technician">أنا فني أشعة (ممارس صحي)</option>
+        </select>
+    </div>
+
+    <!-- قسم المريض -->
+    <div id="patient-section" class="section">
+        <h3>أسئلة المريض</h3>
+        <div class="question">
+            <label>1. هل كانت وضعية الجسم المطلوبة منك أثناء التصوير مؤلمة؟</label>
+            <select>
+                <option>لا، كانت مريحة</option>
+                <option>إزعاج بسيط</option>
+                <option>مؤلمة جداً</option>
+            </select>
+        </div>
+        <div class="question">
+            <label>2. هل قدم لك الفني وسادات أو أدوات مساعدة لزيادة راحتك؟</label>
+            <div class="radio-group">
+                <input type="radio" name="p2" id="p2y"> <label for="p2y">نعم</label>
+                <input type="radio" name="p2" id="p2n"> <label for="p2n">لا</label>
+            </div>
+        </div>
+        <div class="question">
+            <label>3. ما هو تقييمك لتعاون الفني في مساعدتك للوصول للوضعية المطلوبة؟</label>
+            <input type="range" min="1" max="5"> (1: ضعيف، 5: ممتاز)
+        </div>
+        <button onclick="submitForm()">إرسال الإجابات</button>
+    </div>
+
+    <!-- قسم الفني -->
+    <div id="technician-section" class="section">
+        <h3>أسئلة الفني (الأخصائي)</h3>
+        <div class="question">
+            <label>1. ما هي أكثر الفحوصات التي تجد فيها صعوبة في موازنة راحة المريض مع جودة الصورة؟</label>
+            <input type="text" placeholder="مثلاً: تصوير الكتف، الثدي، أو حالات الطوارئ">
+        </div>
+        <div class="question">
+            <label>2. كم مرة تضطر لإعادة التصوير بسبب تحرك المريض الناتج عن عدم الراحة؟</label>
+            <select>
+                <option>نادراً (أقل من 5%)</option>
+                <option>أحياناً (10-20%)</option>
+                <option>بشكل متكرر</option>
+            </select>
+        </div>
+        <div class="question">
+            <label>3. هل تتوفر في قسمك أدوات كافية لراحة المريض (مخدات، أحزمة تثبيت، مثبتات إسفنجية)؟</label>
+            <div class="radio-group">
+                <input type="radio" name="t3" id="t3y"> <label for="t3y">نعم، متوفرة بكثرة</label>
+                <input type="radio" name="t3" id="t3n"> <label for="t3n">غير متوفرة بشكل كافٍ</label>
+            </div>
+        </div>
+        <button onclick="submitForm()">إرسال البيانات الفنية</button>
+    </div>
+</div>
+
+<script>
+    function showSection() {
+        // إخفاء جميع الأقسام أولاً
+        document.getElementById('patient-section').classList.remove('active');
+        document.getElementById('technician-section').classList.remove('active');
+        
+        const role = document.getElementById('userRole').value;
+        
+        // إظهار القسم المطلوب بناءً على الاختيار
+        if (role === 'patient') {
+            document.getElementById('patient-section').classList.add('active');
+        } else if (role === 'technician') {
+            document.getElementById('technician-section').classList.add('active');
+        }
+    }
+
+    function submitForm() {
+        alert("شكراً لمشاركتك! تم حفظ إجاباتك بنجاح.");
+        location.reload(); // إعادة ضبط الصفحة
+    }
+</script>
+
+</body>
+</html>
